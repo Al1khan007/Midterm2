@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "name": "Library",
+    "category": "study",
+    "description": "A quiet place for books, articles and focused reading.",
+    "tip": "Bring your student card — you need it to borrow books.",
+    "image": "https://picsum.photos/seed/lib/600/400"
+  },
+  {
+    "id": 2,
+    "name": "Reading room",
+    "category": "study",
+    "description": "Silent desks for preparing for exams and writing essays.",
+    "tip": "Come early during the exam session — seats fill up fast.",
+    "image": "https://picsum.photos/seed/reading/600/400"
+  },
+  {
+    "id": 3,
+    "name": "Lecture halls",
+    "category": "study",
+    "description": "Classrooms where lectures and seminars take place.",
+    "tip": "Check the room number in your schedule the evening before.",
+    "image": "https://picsum.photos/seed/hall/600/400"
+  },
+  {
+    "id": 4,
+    "name": "Computer classroom",
+    "category": "study",
+    "description": "Computers for labs, printing and online tests.",
+    "tip": "Save your work to the cloud — lab computers can be cleaned.",
+    "image": "https://picsum.photos/seed/computers/600/400"
+  },
+  {
+    "id": 5,
+    "name": "Group study spaces",
+    "category": "study",
+    "description": "Tables and corners for group work and homework.",
+    "tip": "Agree with your team on a time so you can sit together.",
+    "image": "https://picsum.photos/seed/study/600/400"
+  },
+  {
+    "id": 6,
+    "name": "Cafeteria",
+    "category": "food",
+    "description": "A place to have lunch and talk between classes.",
+    "tip": "The busiest time is the long break — go a little earlier.",
+    "image": "https://picsum.photos/seed/cafe/600/400"
+  },
+  {
+    "id": 7,
+    "name": "Coffee corner",
+    "category": "food",
+    "description": "Coffee, tea and snacks for a quick break.",
+    "tip": "A good spot to meet classmates before a seminar.",
+    "image": "https://picsum.photos/seed/coffee/600/400"
+  },
+  {
+    "id": 8,
+    "name": "Relaxation zones",
+    "category": "rest",
+    "description": "Sofas and open areas to rest between lessons.",
+    "tip": "Keep it calm — other students may be resting too.",
+    "image": "https://picsum.photos/seed/relax/600/400"
+  },
+  {
+    "id": 9,
+    "name": "Club room",
+    "category": "rest",
+    "description": "Where student clubs meet, plan events and hang out.",
+    "tip": "Ask a club leader when the next open meeting is.",
+    "image": "https://picsum.photos/seed/clubroom/600/400"
+  },
+  {
+    "id": 10,
+    "name": "Sports areas",
+    "category": "sport",
+    "description": "Spaces for training, games and an active break.",
+    "tip": "Bring sports shoes and a change of clothes.",
+    "image": "https://picsum.photos/seed/sport/600/400"
+  }
+]

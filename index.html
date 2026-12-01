@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Narxoz Student Guide</title>
+<link rel="stylesheet" href="style.css">
+<!-- Midterm 2: all scripts are loaded in <head> with defer -->
+<script src="js/common.js" defer></script>
+<script src="js/home.js" defer></script>
+<script src="js/about.js" defer></script>
+<script src="js/campus.js" defer></script>
+<script src="js/student-life.js" defer></script>
+<script src="js/faq.js" defer></script>
+</head>
+<body>
+<!-- HEADER -->
+<header class="site-header"><div class="container bar">
+<a class="logo" href="#home">NARXOZ GUIDE</a>
+<nav class="nav" id="main-nav" aria-label="Main menu"><ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#campus">Campus</a></li><li><a href="#student-life">Student Life</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+<div class="bar-actions">
+<button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">🌙</button>
+<button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span></button>
+</div>
+</div></header>
+<main>
+<!-- ================= PAGE 1: HOME (участник 1) ================= -->
+<!-- 1. HOME SECTION -->
+<section class="gray" id="home"><div class="container hero-inner">
+<div class="hero-text"><h1>Your Guide to Narxoz University</h1><p>Everything a new student needs in one place: how the university works, where to study and how to enjoy student life.</p><a class="btn" href="#campus">Explore Campus</a></div>
+<figure class="hero-img"><img src="https://picsum.photos/seed/narxoz-campus/900/700" alt="University campus building"></figure>
+</div></section>
+<section id="quick-links"><div class="container"><h2>Start here</h2><div class="quick-grid">
+<article class="card card-body"><h3>About</h3><p>Learning environment and opportunities.</p><a href="#about">Read more</a></article>
+<article class="card card-body"><h3>Campus</h3><p>Libraries, study spaces and relaxing zones.</p><a href="#campus">Read more</a></article>
+<article class="card card-body"><h3>Student Life</h3><p>Clubs, events, sports and team projects.</p><a href="#student-life">Read more</a></article>
+<article class="card card-body"><h3>FAQ</h3><p>Quick answers to common questions.</p><a href="#faq">Read more</a></article>
+</div></div></section>
+<!-- ============== END OF PAGE 1 ============== -->
+
+<!-- ================= PAGE 2: ABOUT NARXOZ (участник 2) ================= -->
+<!-- 2. ABOUT NARXOZ SECTION -->
+<section id="about"><div class="container">
+<div class="intro"><h2>About Narxoz</h2><p>Narxoz is a university where students learn, grow and build useful connections. This guide helps you understand the environment before your first day.</p></div>
+<figure class="wide-img"><img src="https://picsum.photos/seed/narxoz-building/1400/500" alt="Narxoz University building"></figure>
+</div></section>
+<section class="gray" id="about-details"><div class="container">
+<h2>What you get as a student</h2>
+<!-- Midterm 2: tabs (about.js) -->
+<div class="tabs" role="tablist" aria-label="Student benefits">
+<button class="pill-btn tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="tab-learning" data-tab="tab-learning">Learning environment</button>
+<button class="pill-btn tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-opportunities" data-tab="tab-opportunities">Student opportunities</button>
+<button class="pill-btn tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-development" data-tab="tab-development">Academic development</button>
+</div>
+<div class="def-row tab-panel active" id="tab-learning" role="tabpanel"><h3>Learning environment</h3><p>Lectures, seminars and group work in a modern academic setting with support from teachers.</p></div>
+<div class="def-row tab-panel" id="tab-opportunities" role="tabpanel"><h3>Student opportunities</h3><p>Clubs, events and projects that help you meet people and try new activities.</p></div>
+<div class="def-row tab-panel" id="tab-development" role="tabpanel"><h3>Academic development</h3><p>Resources and habits that help you study regularly and prepare for exams with confidence.</p></div>
+</div></section>
+<!-- ============== END OF PAGE 2 ============== -->
+
+<!-- ================= PAGE 3: CAMPUS GUIDE (участник 3) ================= -->
+<!-- 3. CAMPUS GUIDE SECTION -->
+<section id="campus"><div class="container"><h2>Campus Guide</h2><p class="section-lead">Typical places every student uses. Check the official university map for exact locations.</p>
+<!-- Midterm 2: search + filter, cards are created by campus.js from data/items.json -->
+<div class="place-tools">
+<div class="filters" aria-label="Filter places by category">
+<button class="pill-btn filter-btn active" type="button" data-category="all">All</button>
+<button class="pill-btn filter-btn" type="button" data-category="study">Study</button>
+<button class="pill-btn filter-btn" type="button" data-category="food">Food</button>
+<button class="pill-btn filter-btn" type="button" data-category="rest">Rest</button>
+<button class="pill-btn filter-btn" type="button" data-category="sport">Sport</button>
+</div>
+<label class="search-label" for="place-search">Search places</label>
+<input class="search-input" type="search" id="place-search" placeholder="Search: library, coffee…">
+</div>
+<div class="places" id="places-grid"></div>
+<p class="empty-msg" id="places-empty" role="status"></p>
+</div></section>
+<!-- Midterm 2: modal window with place details (campus.js) -->
+<div class="modal" id="place-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+<div class="modal-box">
+<button class="modal-close" id="modal-close" type="button" aria-label="Close">&times;</button>
+<img id="modal-image" src="" alt="">
+<div class="modal-body">
+<span class="tag" id="modal-category"></span>
+<h3 id="modal-title"></h3>
+<p id="modal-text"></p>
+<p class="modal-tip"><strong>Tip:</strong> <span id="modal-tip"></span></p>
+</div>
+</div>
+</div>
+<section class="gray" id="campus-tips"><div class="container side-layout">
+<aside class="side-box"><h3>Finding your way</h3><p>Do not worry if you get lost in the first week. Everyone does.</p></aside>
+<div class="side-main"><h2>First week checklist</h2><ol>
+<li><strong>Find your classrooms.</strong> Check the schedule and visit the rooms before the first lesson.</li>
+<li><strong>Locate the library.</strong> Learn where to borrow books and where to study quietly.</li>
+<li><strong>Ask for help.</strong> Administrators and senior students will gladly point you in the right direction.</li></ol></div>
+</div></section>
+<!-- ============== END OF PAGE 3 ============== -->
+
+<!-- ================= PAGE 4: STUDENT LIFE (участник 4) ================= -->
+<!-- 4. STUDENT LIFE SECTION -->
+<section id="student-life"><div class="container"><h2>Student Life</h2>
+<div class="bento">
+<!-- Midterm 2: image slider (student-life.js) -->
+<article class="card bento-big">
+<div class="slider" id="life-slider">
+<img class="slide active" src="https://picsum.photos/seed/students/1000/800" alt="Students together on campus">
+<img class="slide" src="https://picsum.photos/seed/club-meeting/1000/800" alt="Students at a club meeting">
+<img class="slide" src="https://picsum.photos/seed/uni-concert/1000/800" alt="Concert at a university event">
+<img class="slide" src="https://picsum.photos/seed/team-sport/1000/800" alt="Students playing team sports">
+</div>
+<button class="slider-btn prev" id="slide-prev" type="button" aria-label="Previous photo">&#8249;</button>
+<button class="slider-btn next" id="slide-next" type="button" aria-label="Next photo">&#8250;</button>
+<span class="slide-counter" id="slide-counter">1 / 4</span>
+<div class="bento-caption"><h3>Life beyond lectures</h3><p>Friends, activities and memories.</p></div>
+</article>
+<article class="card"><div class="card-body"><h3>Clubs</h3><p>Join a club by interest: debate, art, tech.</p></div></article>
+<article class="card"><div class="card-body"><h3>Events</h3><p>Concerts, meetings and university days.</p></div></article>
+<article class="card"><div class="card-body"><h3>Sports</h3><p>Teams and training.</p></div></article>
+<article class="card bento-wide"><div class="card-body"><h3>Team projects</h3><p>Work with classmates on real tasks and learn to cooperate.</p></div></article>
+</div></div></section>
+<section class="banner" id="events"><div class="container"><div class="banner-text"><h2>Do not miss student events</h2><p>Follow university announcements and social media to learn about new events and activities.</p>
+<!-- Midterm 2: countdown timer (student-life.js) -->
+<p class="cd-title" id="countdown-title">Next event: Spring Student Fair — 14 February 2027</p>
+<div class="countdown" id="countdown">
+<div class="cd-box"><span class="cd-num" id="cd-days">00</span><span class="cd-label">days</span></div>
+<div class="cd-box"><span class="cd-num" id="cd-hours">00</span><span class="cd-label">hours</span></div>
+<div class="cd-box"><span class="cd-num" id="cd-minutes">00</span><span class="cd-label">min</span></div>
+<div class="cd-box"><span class="cd-num" id="cd-seconds">00</span><span class="cd-label">sec</span></div>
+</div>
+<a class="btn" href="#faq">See FAQ</a></div></div></section>
+<!-- ============== END OF PAGE 4 ============== -->
+
+<!-- ================= PAGE 5: FAQ (участник 5) ================= -->
+<!-- 5. FAQ SECTION -->
+<section class="gray" id="faq"><div class="container"><h2>FAQ</h2><div class="faq-grid"><details><summary>Where can I find study materials?</summary><p>Ask your teachers, check the course materials system and visit the library.</p></details><details><summary>How do I prepare for exams?</summary><p>Make a plan, review a little every day, practice with past tasks and sleep well.</p></details><details><summary>How do I find information about events?</summary><p>Follow official university pages, notice boards and student groups.</p></details><details><summary>How do I find my way around the university?</summary><p>Use the campus map, check the room number in your schedule and ask others.</p></details><details><summary>Who can I ask for help?</summary><p>Your teacher, your group leader or university administrators.</p></details><details><summary>How do I join a club?</summary><p>Choose a club by interest and contact its members or leaders.</p></details></div></div></section>
+<!-- Midterm 2: question form with validation + character counter (faq.js) -->
+<section id="help"><div class="container contact">
+<div class="help-bar"><h2>Still have a question?</h2><p>Send it to the guide team and choose a day for a short consultation.</p><a class="btn" href="#home">Back to Home</a></div>
+<form class="form" id="question-form" novalidate>
+<div class="field">
+<label for="q-name">Your name *</label>
+<input type="text" id="q-name" name="name" autocomplete="name">
+<p class="error-msg" id="q-name-error" aria-live="polite"></p>
+</div>
+<div class="field">
+<label for="q-email">Email *</label>
+<input type="email" id="q-email" name="email" autocomplete="email" placeholder="name@mail.kz">
+<p class="error-msg" id="q-email-error" aria-live="polite"></p>
+</div>
+<div class="field">
+<label for="q-date">Consultation date *</label>
+<input type="date" id="q-date" name="date">
+<p class="error-msg" id="q-date-error" aria-live="polite"></p>
+</div>
+<div class="field">
+<label for="q-message">Your question *</label>
+<textarea id="q-message" name="message" rows="5" maxlength="300"></textarea>
+<div class="field-foot"><p class="error-msg" id="q-message-error" aria-live="polite"></p><span class="counter" id="message-counter">0 / 300</span></div>
+</div>
+<button class="btn" type="submit">Send question</button>
+<p class="form-success" id="form-success" role="status"></p>
+</form>
+</div></section>
+<!-- ============== END OF PAGE 5 ============== -->
+</main>
+<!-- Midterm 2: scroll-to-top button (home.js) -->
+<button class="to-top" id="to-top" type="button" aria-label="Back to top">&#8593;</button>
+<!-- FOOTER -->
+<footer class="site-footer"><div class="container footer-cols">
+<div class="footer-col"><h3>Narxoz Student Guide</h3><p>A student project: a simple guide to university and student life.</p></div>
+<nav class="footer-col" aria-label="Footer pages"><h3>Pages</h3><ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#campus">Campus</a></li><li><a href="#student-life">Student Life</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+<div class="footer-col"><h3>Contacts</h3><address><ul><li>Almaty, Kazakhstan</li><li>guide@example.com</li><li>+7 000 000 00 00</li></ul></address></div>
+<div class="footer-col"><h3>Social media</h3><ul><li><a href="https://instagram.com">Instagram</a></li><li><a href="https://t.me">Telegram</a></li><li><a href="https://youtube.com">YouTube</a></li></ul></div>
+</div><p class="copyright">&copy; 2026 Narxoz Student Guide. Educational project.</p></footer>
+</body>
+</html>
