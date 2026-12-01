@@ -1,225 +1,1120 @@
 /* ===== GENERAL STYLES (общие стили) ===== */
-/* Midterm 2: цвета вынесены в переменные, чтобы тёмная тема меняла их в одном месте */
-:root{--navy:#0b2a5b;--blue:#2563eb;--gray:#f1f4f8;--text:#1f2937;--bg:#fff;--card:#fff;--heading:#0b2a5b;--line:#d5dce8;--muted:#5b6472;--error:#c62828;--success:#1b7f3b}
+/* Красная тема. Все цвета в переменных: --dark (шапка, подвал), --accent (кнопки, ссылки), тёмная тема меняет их в одном месте */
+:root {
+  --dark: #6b0f1a;
+  --accent: #d62839;
+  --accent-light: #ffd6db;
+  --gray: #fbf1f2;
+  --text: #2b1d1f;
+  --bg: #fff;
+  --card: #fff;
+  --heading: #6b0f1a;
+  --line: #f0d4d8;
+  --muted: #6b5a5d;
+  --error: #b42318;
+  --success: #1b7f3b;
+}
+
 /* Midterm 2 · R2: тёмная тема — класс .dark на <body> (ставит common.js) */
-body.dark{--gray:#111b30;--text:#dbe3f0;--bg:#0b1324;--card:#18233a;--heading:#e6eeff;--line:#2c3a55;--muted:#9aa8bf;--error:#ff8a80;--success:#6fdc8c;color-scheme:dark}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:68px}
-body{font-family:"Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;font-size:1rem;transition:background .3s,color .3s}
-body.no-scroll{overflow:hidden}
-img{display:block;width:100%;height:100%;object-fit:cover}
-ul{list-style:none}
-button{font:inherit}
-h1,h2,h3{color:var(--heading);line-height:1.2}
-h1{font-size:2.8rem;font-weight:800}
-h2{font-size:2rem;font-weight:700;margin-bottom:24px}
-h3{font-size:1.2rem;font-weight:600;margin-bottom:8px}
-.container{max-width:1100px;margin:0 auto;padding:0 20px}
-section{padding:64px 0}
-.gray{background:var(--gray)}
-.section-lead{margin:-12px 0 24px}
-.btn{display:inline-block;background:var(--blue);color:#fff;padding:12px 28px;border:0;border-radius:999px;font-weight:600;text-decoration:none;cursor:pointer;transition:background .3s,transform .3s}
-.btn:hover{background:var(--navy);transform:translateY(-2px)}
-.card{background:var(--card);border-radius:16px;box-shadow:0 2px 12px rgba(11,42,91,.1);overflow:hidden;transition:transform .3s,box-shadow .3s}
-.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(11,42,91,.18)}
-.card-body{padding:20px}
-a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+body.dark {
+  --dark: #4a0b13;
+  --gray: #1f1012;
+  --text: #f1e1e3;
+  --bg: #140a0c;
+  --card: #2a1418;
+  --heading: #ffe4e7;
+  --line: #4a242a;
+  --muted: #c4a3a8;
+  --error: #ff9a8a;
+  --success: #6fdc8c;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 68px;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  font-size: 1rem;
+  transition: background .3s, color .3s;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--heading);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+section {
+  padding: 64px 0;
+}
+
+.gray {
+  background: var(--gray);
+}
+
+.section-lead {
+  margin: -12px 0 24px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .3s, transform .3s;
+}
+
+.btn:hover {
+  background: var(--dark);
+  transform: translateY(-2px);
+}
+
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(107, 15, 26, .1);
+  overflow: hidden;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(107, 15, 26, .18);
+}
+
+.card-body {
+  padding: 20px;
+}
+
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* Кнопки-«таблетки»: общие для вкладок и фильтров */
-.pill-btn{padding:8px 18px;border-radius:999px;border:2px solid var(--blue);background:transparent;color:var(--blue);font-weight:600;cursor:pointer;transition:background .3s,color .3s}
-.pill-btn:hover{background:rgba(37,99,235,.12)}
-.pill-btn.active{background:var(--blue);color:#fff}
-body.dark .pill-btn{color:#9cc0ff}
-body.dark .pill-btn.active{color:#fff}
-.tag{display:inline-block;font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--gray);color:var(--blue);font-weight:600;margin-bottom:8px;text-transform:capitalize}
-body.dark .tag{color:#9cc0ff}
+.pill-btn {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .3s, color .3s;
+}
+
+.pill-btn:hover {
+  background: rgba(214, 40, 57, .12);
+}
+
+.pill-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+body.dark .pill-btn {
+  color: #ff8a96;
+}
+
+body.dark .pill-btn.active {
+  color: #fff;
+}
+
+.tag {
+  display: inline-block;
+  font-size: .8rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--gray);
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: capitalize;
+}
+
+body.dark .tag {
+  color: #ff8a96;
+}
 
 /* ===== HEADER (шапка) ===== */
-.site-header{position:sticky;top:0;z-index:10;background:var(--navy)}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:68px}
-.logo{color:#fff;font-size:1.3rem;font-weight:800;letter-spacing:1px;text-decoration:none}
-.nav{margin-left:auto}
-.nav ul{display:flex;gap:6px}
-.nav a{display:block;padding:8px 16px;border-radius:999px;color:#cfe0ff;text-decoration:none;transition:background .3s,color .3s}
-.nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--dark);
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+}
+
+.logo {
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.nav {
+  margin-left: auto;
+}
+
+.nav ul {
+  display: flex;
+  gap: 6px;
+}
+
+.nav a {
+  display: block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: var(--accent-light);
+  text-decoration: none;
+  transition: background .3s, color .3s;
+}
+
+.nav a:hover {
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+}
+
 /* Текущий раздел выделяется через :target (без JavaScript) */
-body:not(:has(:target)) .nav a[href="#home"],body:has(#home:target) .nav a[href="#home"],body:has(#about:target) .nav a[href="#about"],body:has(#campus:target) .nav a[href="#campus"],body:has(#student-life:target) .nav a[href="#student-life"],body:has(#faq:target) .nav a[href="#faq"]{background:var(--blue);color:#fff}
-.bar-actions{display:flex;align-items:center;gap:8px}
+body:not(:has(:target)) .nav a[href="#home"],
+body:has(#home:target) .nav a[href="#home"],
+body:has(#about:target) .nav a[href="#about"],
+body:has(#campus:target) .nav a[href="#campus"],
+body:has(#student-life:target) .nav a[href="#student-life"],
+body:has(#faq:target) .nav a[href="#faq"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+.bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 /* Midterm 2 · R2: кнопка темы */
-.theme-btn{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);font-size:1.2rem;line-height:1;cursor:pointer;transition:background .3s}
-.theme-btn:hover{background:rgba(255,255,255,.25)}
+.theme-btn {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .3s;
+}
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, .25);
+}
+
 /* Midterm 2 · R1: бургер — теперь <button>, а не чекбокс */
-.burger{display:none;background:none;border:0}
+.burger {
+  display: none;
+  background: none;
+  border: 0;
+}
 
 /* ===== FOOTER (подвал) ===== */
-.site-footer{background:var(--navy);color:#cfe0ff;padding:48px 0 0}
-.footer-cols{display:flex;gap:32px}
-.footer-col{flex:1}
-.footer-col h3{color:#fff;font-size:1.05rem}
-.footer-col li{margin-bottom:6px}
-.footer-col a{color:#cfe0ff;text-decoration:none;transition:color .3s}
-.footer-col a:hover{color:#fff;text-decoration:underline}
-address{font-style:normal}
-.copyright{margin-top:32px;padding:18px 20px;text-align:center;font-size:.9rem;border-top:1px solid rgba(255,255,255,.2)}
+.site-footer {
+  background: var(--dark);
+  color: var(--accent-light);
+  padding: 48px 0 0;
+}
+
+.footer-cols {
+  display: flex;
+  gap: 32px;
+}
+
+.footer-col {
+  flex: 1;
+}
+
+.footer-col h3 {
+  color: #fff;
+  font-size: 1.05rem;
+}
+
+.footer-col li {
+  margin-bottom: 6px;
+}
+
+.footer-col a {
+  color: var(--accent-light);
+  text-decoration: none;
+  transition: color .3s;
+}
+
+.footer-col a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+address {
+  font-style: normal;
+}
+
+.copyright {
+  margin-top: 32px;
+  padding: 18px 20px;
+  text-align: center;
+  font-size: .9rem;
+  border-top: 1px solid rgba(255, 255, 255, .2);
+}
 
 /* ===== 1. HOME SECTION ===== */
 /* Hero: 2 колонки (текст | фото) */
-.hero-inner{display:flex;align-items:center;gap:48px}
-.hero-text{flex:1}
-.hero-text p{margin:20px 0 28px;font-size:1.15rem}
-.hero-img{flex:1;height:420px;border-radius:24px;overflow:hidden}
+.hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-text p {
+  margin: 20px 0 28px;
+  font-size: 1.15rem;
+}
+
+.hero-img {
+  flex: 1;
+  height: 420px;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
 /* Быстрые ссылки: сетка из 4 колонок */
-.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.quick-grid a{color:var(--blue);font-weight:600;text-decoration:none}
-body.dark .quick-grid a{color:#9cc0ff}
-.quick-grid a:hover{text-decoration:underline}
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.quick-grid a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.dark .quick-grid a {
+  color: #ff8a96;
+}
+
+.quick-grid a:hover {
+  text-decoration: underline;
+}
+
 /* Midterm 2: кнопка «наверх» — скрыта, пока нет класса .show (home.js) */
-.to-top{position:fixed;right:20px;bottom:20px;z-index:20;width:48px;height:48px;border:0;border-radius:50%;background:var(--blue);color:#fff;font-size:1.4rem;cursor:pointer;box-shadow:0 6px 18px rgba(11,42,91,.3);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s,background .3s}
-.to-top.show{opacity:1;visibility:visible;transform:none}
-.to-top:hover{background:var(--navy)}
+.to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 20;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(107, 15, 26, .3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity .3s, transform .3s, visibility .3s, background .3s;
+}
+
+.to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.to-top:hover {
+  background: var(--dark);
+}
 
 /* ===== 2. ABOUT NARXOZ SECTION ===== */
 /* Вступление: одна центрированная колонка + широкое фото */
-.intro{text-align:center;max-width:760px;margin:0 auto 32px}
-.intro p{margin-top:16px;font-size:1.1rem}
-.wide-img{height:320px;border-radius:24px;overflow:hidden}
+.intro {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 32px;
+}
+
+.intro p {
+  margin-top: 16px;
+  font-size: 1.1rem;
+}
+
+.wide-img {
+  height: 320px;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
 /* Строки "заголовок | описание" */
-.def-row{display:flex;gap:32px;align-items:flex-start;padding:24px 0;border-bottom:2px solid var(--line)}
-.def-row h3{flex:0 0 30%;margin:0;border-left:4px solid var(--blue);padding-left:14px}
-.def-row p{flex:1}
+.def-row {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  padding: 24px 0;
+  border-bottom: 2px solid var(--line);
+}
+
+.def-row h3 {
+  flex: 0 0 30%;
+  margin: 0;
+  border-left: 4px solid var(--accent);
+  padding-left: 14px;
+}
+
+.def-row p {
+  flex: 1;
+}
+
 /* Midterm 2: вкладки — видна только панель с классом .active (about.js) */
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-.tab-panel{display:none}
-.tab-panel.active{display:flex}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: flex;
+}
 
 /* ===== 3. CAMPUS GUIDE SECTION ===== */
 /* Midterm 2 · R3: фильтры и поиск */
-.place-tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.search-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.search-input{min-width:260px;padding:10px 18px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);font:inherit}
-.search-input:focus{border-color:var(--blue)}
+.place-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.search-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.search-input {
+  min-width: 260px;
+  padding: 10px 18px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+}
+
 /* Карточки мест: сетка из 3 колонок (карточки создаёт campus.js) */
-.places{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.places .card{display:flex;flex-direction:column}
-.places img{height:200px}
-.places .card-body{flex:1;display:flex;flex-direction:column;align-items:flex-start}
-.card-more{margin-top:auto;padding:12px 0 0;background:none;border:0;color:var(--blue);font-weight:600;cursor:pointer}
-body.dark .card-more{color:#9cc0ff}
-.card-more:hover{text-decoration:underline}
-.empty-msg{display:none;padding:32px;border-radius:16px;background:var(--gray);color:var(--muted);text-align:center}
-.empty-msg.show{display:block}
+.places {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.places .card {
+  display: flex;
+  flex-direction: column;
+}
+
+.places img {
+  height: 200px;
+}
+
+.places .card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.card-more {
+  margin-top: auto;
+  padding: 12px 0 0;
+  background: none;
+  border: 0;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.dark .card-more {
+  color: #ff8a96;
+}
+
+.card-more:hover {
+  text-decoration: underline;
+}
+
+.empty-msg {
+  display: none;
+  padding: 32px;
+  border-radius: 16px;
+  background: var(--gray);
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-msg.show {
+  display: block;
+}
+
 /* Midterm 2: модальное окно — открыто, когда есть класс .open */
-.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,15,35,.65)}
-.modal.open{display:flex}
-.modal-box{position:relative;width:100%;max-width:520px;max-height:90vh;overflow:auto;background:var(--card);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.modal-box img{height:240px}
-.modal-body{padding:24px}
-.modal-tip{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--gray)}
-.modal-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
-.modal-close:hover{background:#000}
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(30, 5, 8, .65);
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+}
+
+.modal-box img {
+  height: 240px;
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.modal-tip {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--gray);
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .6);
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background: #000;
+}
+
 /* Сайдбар + основная колонка */
-.side-layout{display:flex;gap:40px;align-items:flex-start}
-.side-box{flex:0 0 300px;background:var(--navy);color:#fff;padding:28px;border-radius:16px}
-.side-box h3{color:#fff}
-.side-main{flex:1}
-.side-main ol{padding-left:22px}
-.side-main li{margin-bottom:16px}
+.side-layout {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.side-box {
+  flex: 0 0 300px;
+  background: var(--dark);
+  color: #fff;
+  padding: 28px;
+  border-radius: 16px;
+}
+
+.side-box h3 {
+  color: #fff;
+}
+
+.side-main {
+  flex: 1;
+}
+
+.side-main ol {
+  padding-left: 22px;
+}
+
+.side-main li {
+  margin-bottom: 16px;
+}
 
 /* ===== 4. STUDENT LIFE SECTION ===== */
 /* Bento-сетка: одно большое фото + карточки разного размера */
-.bento{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:200px;gap:20px}
-.bento-big{grid-column:span 2;grid-row:span 2;position:relative}
-.bento-wide{grid-column:span 2}
-.bento .card-body{height:100%}
+.bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 200px;
+  gap: 20px;
+}
+
+.bento-big {
+  grid-column: span 2;
+  grid-row: span 2;
+  position: relative;
+}
+
+.bento-wide {
+  grid-column: span 2;
+}
+
+.bento .card-body {
+  height: 100%;
+}
+
 /* Midterm 2: слайдер — видна только картинка с классом .active (student-life.js) */
-.slider{position:absolute;inset:0}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity .5s}
-.slide.active{opacity:1}
-.bento-caption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:20px;background:linear-gradient(transparent,rgba(11,42,91,.9));color:#fff}
-.bento-caption h3{color:#fff;margin:0}
-.slider-btn{position:absolute;top:50%;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:#0b2a5b;font-size:1.8rem;line-height:1;cursor:pointer;transform:translateY(-50%);transition:background .3s}
-.slider-btn:hover{background:#fff}
-.slider-btn.prev{left:12px}
-.slider-btn.next{right:12px}
-.slide-counter{position:absolute;top:12px;right:12px;z-index:2;padding:2px 12px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:.85rem}
+.slider {
+  position: absolute;
+  inset: 0;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .5s;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.bento-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 20px;
+  background: linear-gradient(transparent, rgba(107, 15, 26, .9));
+  color: #fff;
+}
+
+.bento-caption h3 {
+  color: #fff;
+  margin: 0;
+}
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .85);
+  color: #6b0f1a;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background .3s;
+}
+
+.slider-btn:hover {
+  background: #fff;
+}
+
+.slider-btn.prev {
+  left: 12px;
+}
+
+.slider-btn.next {
+  right: 12px;
+}
+
+.slide-counter {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+  font-size: .85rem;
+}
+
 /* Баннер с текстом поверх фона */
-.banner{display:flex;align-items:center;min-height:380px;background:linear-gradient(90deg,rgba(11,42,91,.92),rgba(11,42,91,.35)),url("https://picsum.photos/seed/narxoz-event/1600/700") center/cover;color:#fff}
-.banner-text{max-width:560px}
-.banner h2{color:#fff}
-.banner p{margin-bottom:20px}
+.banner {
+  display: flex;
+  align-items: center;
+  min-height: 380px;
+  background: linear-gradient(90deg, rgba(107, 15, 26, .92), rgba(107, 15, 26, .35)), url("https://picsum.photos/seed/narxoz-event/1600/700") center/cover;
+  color: #fff;
+}
+
+.banner-text {
+  max-width: 560px;
+}
+
+.banner h2 {
+  color: #fff;
+}
+
+.banner p {
+  margin-bottom: 20px;
+}
+
 /* Midterm 2: таймер обратного отсчёта */
-.cd-title{font-weight:600;margin-bottom:10px}
-.countdown{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
-.cd-box{min-width:72px;padding:10px 12px;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.12);text-align:center}
-.cd-num{display:block;font-size:1.8rem;font-weight:800;line-height:1.1}
-.cd-label{font-size:.8rem;opacity:.85}
+.cd-title {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.countdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.cd-box {
+  min-width: 72px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .12);
+  text-align: center;
+}
+
+.cd-num {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.cd-label {
+  font-size: .8rem;
+  opacity: .85;
+}
 
 /* ===== 5. FAQ SECTION ===== */
 /* Вопросы в 2 колонки */
-.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
-details{background:var(--card);border-radius:12px;box-shadow:0 2px 10px rgba(11,42,91,.1);padding:16px 20px;transition:box-shadow .3s}
-details:hover{box-shadow:0 6px 18px rgba(11,42,91,.18)}
-summary{cursor:pointer;font-weight:600;color:var(--heading)}
-details p{margin-top:12px}
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+details {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(107, 15, 26, .1);
+  padding: 16px 20px;
+  transition: box-shadow .3s;
+}
+
+details:hover {
+  box-shadow: 0 6px 18px rgba(107, 15, 26, .18);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+details p {
+  margin-top: 12px;
+}
+
 /* Плашка помощи + форма (Midterm 2) */
-.contact{display:grid;grid-template-columns:1fr 1.4fr;gap:32px;align-items:start}
-.help-bar{display:flex;flex-direction:column;align-items:flex-start;gap:16px;background:var(--navy);color:#fff;padding:28px 32px;border-radius:16px}
-.help-bar h2{color:#fff;font-size:1.5rem;margin:0}
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.help-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--dark);
+  color: #fff;
+  padding: 28px 32px;
+  border-radius: 16px;
+}
+
+.help-bar h2 {
+  color: #fff;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
 /* Midterm 2 · R4: форма */
-.form{padding:28px;border-radius:16px;background:var(--card);box-shadow:0 2px 12px rgba(11,42,91,.1)}
-.field{margin-bottom:14px}
-.field label{display:block;margin-bottom:6px;font-weight:600;color:var(--heading)}
-.field input,.field textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;transition:border-color .3s}
-.field textarea{resize:vertical;min-height:120px}
-.field input:focus,.field textarea:focus{border-color:var(--blue)}
-.field .invalid{border-color:var(--error)}
-.error-msg{min-height:1.4em;margin-top:4px;color:var(--error);font-size:.9rem}
-.field-foot{display:flex;justify-content:space-between;gap:12px}
+.form {
+  padding: 28px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 2px 12px rgba(107, 15, 26, .1);
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  transition: border-color .3s;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--accent);
+}
+
+.field .invalid {
+  border-color: var(--error);
+}
+
+.error-msg {
+  min-height: 1.4em;
+  margin-top: 4px;
+  color: var(--error);
+  font-size: .9rem;
+}
+
+.field-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 /* Midterm 2: счётчик символов, .warn — близко к лимиту */
-.counter{flex-shrink:0;margin-top:4px;color:var(--muted);font-size:.85rem}
-.counter.warn{color:var(--error);font-weight:700}
-.form-success{display:none;margin-top:16px;padding:14px 18px;border-radius:10px;background:rgba(27,127,59,.12);color:var(--success);font-weight:600}
-.form-success.show{display:block}
+.counter {
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.counter.warn {
+  color: var(--error);
+  font-weight: 700;
+}
+
+.form-success {
+  display: none;
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: rgba(27, 127, 59, .12);
+  color: var(--success);
+  font-weight: 600;
+}
+
+.form-success.show {
+  display: block;
+}
 
 /* ===== RESPONSIVE (адаптивность) ===== */
 /* Планшет: до 1024px */
-@media (max-width:1024px){
-  h1{font-size:2.3rem}
-  .quick-grid{grid-template-columns:repeat(2,1fr)}
-  .places{grid-template-columns:repeat(2,1fr)}
-  .side-box{flex-basis:240px}
-  .contact{grid-template-columns:1fr}
+@media (max-width:1024px) {
+  h1 {
+    font-size: 2.3rem;
+  }
+
+  .quick-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .places {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .side-box {
+    flex-basis: 240px;
+  }
+
+  .contact {
+    grid-template-columns: 1fr;
+  }
 }
+
 /* Мобильный: до 767px */
-@media (max-width:767px){
-  h1{font-size:2rem}
-  h2{font-size:1.6rem}
-  section{padding:44px 0}
-  .bar{flex-wrap:wrap}
-  .burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;cursor:pointer}
-  .burger span,.burger span::before,.burger span::after{display:block;width:24px;height:3px;background:#fff;border-radius:2px;transition:transform .3s,background .3s}
-  .burger span{position:relative}
-  .burger span::before,.burger span::after{content:"";position:absolute;left:0}
-  .burger span::before{top:-8px}
-  .burger span::after{top:8px}
+@media (max-width:767px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  section {
+    padding: 44px 0;
+  }
+
+  .bar {
+    flex-wrap: wrap;
+  }
+
+  .burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+  }
+
+  .burger span,
+  .burger span::before,
+  .burger span::after {
+    display: block;
+    width: 24px;
+    height: 3px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform .3s, background .3s;
+  }
+
+  .burger span {
+    position: relative;
+  }
+
+  .burger span::before,
+  .burger span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .burger span::before {
+    top: -8px;
+  }
+
+  .burger span::after {
+    top: 8px;
+  }
+
   /* Midterm 2 · R1: бургер превращается в крестик, когда меню открыто */
-  .burger.is-active span{background:transparent}
-  .burger.is-active span::before{transform:translateY(8px) rotate(45deg)}
-  .burger.is-active span::after{transform:translateY(-8px) rotate(-45deg)}
-  .nav{display:none;order:3;width:100%;margin-left:0}
-  .nav.open{display:block}
-  .nav ul{flex-direction:column;padding-bottom:12px}
-  .hero-inner,.side-layout,.def-row,.footer-cols{flex-direction:column;align-items:stretch}
-  .hero-img{height:260px;width:100%}
-  .wide-img{height:200px}
-  .def-row{gap:12px}
-  .side-box{flex-basis:auto}
-  .quick-grid,.places,.faq-grid{grid-template-columns:1fr}
-  .search-input{min-width:0;width:100%}
-  .bento{grid-template-columns:1fr;grid-auto-rows:auto}
-  .bento-big,.bento-wide{grid-column:auto;grid-row:auto}
-  .bento-big{height:280px}
-  .cd-box{min-width:64px}
-  .cd-num{font-size:1.5rem}
-  .form{padding:20px}
+  .burger.is-active span {
+    background: transparent;
+  }
+
+  .burger.is-active span::before {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .burger.is-active span::after {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .nav {
+    display: none;
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .nav.open {
+    display: block;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    padding-bottom: 12px;
+  }
+
+  .hero-inner,
+  .side-layout,
+  .def-row,
+  .footer-cols {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-img {
+    height: 260px;
+    width: 100%;
+  }
+
+  .wide-img {
+    height: 200px;
+  }
+
+  .def-row {
+    gap: 12px;
+  }
+
+  .side-box {
+    flex-basis: auto;
+  }
+
+  .quick-grid,
+  .places,
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .bento {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+
+  .bento-big,
+  .bento-wide {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .bento-big {
+    height: 280px;
+  }
+
+  .cd-box {
+    min-width: 64px;
+  }
+
+  .cd-num {
+    font-size: 1.5rem;
+  }
+
+  .form {
+    padding: 20px;
+  }
 }
