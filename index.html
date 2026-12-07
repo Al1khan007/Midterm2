@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qadam — Student Portal</title>
+  <meta name="description" content="Qadam student portal: schedule, courses, requests and library in one place.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/page1.js" defer></script>
+</head>
+<body>
+  <!-- SHARED HEADER — identical on all 5 pages, only aria-current changes (maintained by Member 1) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Qadam — home page">
+        <img src="images/logo.svg" alt="" width="36" height="36">
+        <span>Qadam</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="page2.html">Schedule</a></li>
+          <li><a href="page3.html">Courses</a></li>
+          <li><a href="page4.html">Requests</a></li>
+          <li><a href="page5.html">Library</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- MEMBER 5: HTML SECTION — FAVORITES COUNTER IN HEADER -->
+        <a class="icon-btn fav-link" href="page5.html#library" aria-label="Saved library resources">
+          <span aria-hidden="true">♥</span>
+          <span class="fav-count">0</span>
+        </a>
+        <!-- END MEMBER 5: HTML SECTION — FAVORITES COUNTER IN HEADER -->
+
+        <!-- MEMBER 2: HTML SECTION — THEME BUTTON -->
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme">🌙</button>
+        <!-- END MEMBER 2: HTML SECTION — THEME BUTTON -->
+
+        <!-- MEMBER 1: HTML SECTION — BURGER BUTTON -->
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <!-- END MEMBER 1: HTML SECTION — BURGER BUTTON -->
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- MEMBER 1: HTML SECTION -->
+    <!-- Section 1: hero (the only hero on the website) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Spring semester 2027 · Registration opens 10 December</p>
+          <h1 id="hero-title">Your whole study life in one clear portal</h1>
+          <p class="hero-lead">Qadam brings your timetable, courses, deadlines, library and requests to the dean's office together — on a laptop and on a phone.</p>
+          <div class="hero-actions">
+            <a href="page3.html" class="btn btn-primary">Browse courses</a>
+            <a href="page2.html" class="btn btn-outline">Open my schedule</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Preview of the student dashboard">
+          <div class="panel-head">
+            <span>Today · Monday</span>
+            <span class="panel-badge">3 classes</span>
+          </div>
+          <ul class="panel-lessons">
+            <li>
+              <time datetime="09:00">09:00</time>
+              <div><strong>Web Technologies</strong><span>Room 304 · Lecture</span></div>
+            </li>
+            <li>
+              <time datetime="11:00">11:00</time>
+              <div><strong>Databases</strong><span>Lab 2 · Laboratory</span></div>
+            </li>
+            <li>
+              <time datetime="14:00">14:00</time>
+              <div><strong>Academic English</strong><span>Room 115 · Practice</span></div>
+            </li>
+          </ul>
+          <div class="panel-gpa">
+            <span>Current GPA</span>
+            <strong>3.42</strong>
+            <progress value="3.42" max="4">3.42 of 4</progress>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: portal in numbers (4 tiles in a row) -->
+    <section class="section stats" aria-labelledby="stats-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Why Qadam</p>
+          <h2 id="stats-title">One portal instead of five different websites</h2>
+          <p>Students, teachers and the dean's office work in the same system every day.</p>
+        </div>
+        <ul class="stats-grid">
+          <li class="stat-tile"><strong>12 400+</strong><span>active students</span></li>
+          <li class="stat-tile"><strong>640</strong><span>courses in the catalog</span></li>
+          <li class="stat-tile"><strong>98%</strong><span>requests answered in 3 days</span></li>
+          <li class="stat-tile"><strong>24/7</strong><span>access to the e-library</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 3: news — one big card + two small cards, open the modal -->
+    <section class="section news" aria-labelledby="news-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Announcements</p>
+          <h2 id="news-title">What is happening at the university</h2>
+          <p>Press "Read more" to open the full announcement.</p>
+        </div>
+
+        <div class="news-layout">
+          <article class="news-card news-featured" data-details="Course registration for the spring semester starts on 10 December and lasts until 25 January. Open the Courses page, choose your disciplines and electives and confirm them with your advisor. Your spring schedule is built from the courses you choose, so do not wait until the last day: popular courses fill up fast. If a course is full, add yourself to the waiting list — free places are given in the order of requests.">
+            <span class="news-tag">Registration</span>
+            <time datetime="2026-12-05">5 December 2026</time>
+            <h3>Course registration for the spring semester: 10 December – 25 January</h3>
+            <p>Choose your disciplines in the catalog — your spring schedule will be built from them.</p>
+            <button class="btn btn-primary news-open" type="button">Read more</button>
+          </article>
+
+          <article class="news-card" data-details="The exam session lasts from 14 December to 22 December. Check the time and room of every exam on the Schedule page. Bring your student ID card to every exam. Students with unreturned library books cannot take exams until the books are returned.">
+            <span class="news-tag">Exams</span>
+            <time datetime="2026-11-25">25 November 2026</time>
+            <h3>Exam session schedule is published</h3>
+            <p>Exams take place from 14 to 22 December.</p>
+            <button class="btn btn-outline btn-small news-open" type="button">Read more</button>
+          </article>
+
+          <article class="news-card" data-details="The university e-library is now open 24/7. E-books, video courses and scientific databases are available from any place with your Qadam login — on campus and at home. Printed books can still be taken in the library building on weekdays from 09:00 to 18:00.">
+            <span class="news-tag">Library</span>
+            <time datetime="2026-11-15">15 November 2026</time>
+            <h3>The e-library is now open 24/7</h3>
+            <p>Read e-books and databases from home at any time.</p>
+            <button class="btn btn-outline btn-small news-open" type="button">Read more</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal window (hidden until a "Read more" button is pressed) -->
+    <div class="modal" id="news-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-box">
+        <button class="modal-close" type="button" aria-label="Close window">×</button>
+        <time class="modal-date" id="modal-date"></time>
+        <h2 id="modal-title">Announcement</h2>
+        <p id="modal-text"></p>
+      </div>
+    </div>
+    <!-- END MEMBER 1: HTML SECTION -->
+  </main>
+
+  <!-- SHARED FOOTER — identical on all 5 pages (maintained by Member 2) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a class="logo" href="index.html">
+          <img src="images/logo.svg" alt="" width="36" height="36">
+          <span>Qadam</span>
+        </a>
+        <p>A student portal for schedules, courses, requests and the e-library. Team project for CSS 2001.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Contacts</h2>
+        <address>
+          <p>Almaty, Kazakhstan · Main building, room 101</p>
+          <p><a href="tel:+77270000000">+7 (727) 000-00-00</a></p>
+          <p><a href="mailto:support@qadam.edu.kz">support@qadam.edu.kz</a></p>
+        </address>
+      </div>
+
+      <nav class="footer-col" aria-label="Footer navigation">
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="page2.html">Schedule</a></li>
+          <li><a href="page3.html">Courses</a></li>
+          <li><a href="page4.html">Requests</a></li>
+          <li><a href="page5.html">Library</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2>Follow us</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+          <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 Qadam Student Portal. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
