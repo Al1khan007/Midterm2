@@ -1,13 +1,4 @@
-// ==========================================================
-// page3.js — features of page3.html (Courses)
-// Uses the "courses" array from data.js
-// ==========================================================
-
-
-// MEMBER 3: FEATURE — CARDS FROM DATA WITH SEARCH AND FILTER
-// Builds a card for every course in data.js with createElement.
-// The search field and the category buttons filter the cards.
-// When nothing matches, the "No courses found" message is shown.
+// Cards from data (R3): builds course cards from data.js, with search and a category filter
 const courseGrid = document.querySelector("#course-grid");
 const searchInput = document.querySelector("#course-search");
 const filterButtons = document.querySelectorAll(".filter-btn");
@@ -106,13 +97,8 @@ searchInput.addEventListener("input", updateCatalog);
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => setActiveCategory(button));
 });
-// END MEMBER 3: FEATURE — CARDS FROM DATA WITH SEARCH AND FILTER
 
-
-// MEMBER 3: FEATURE — SORTING
-// Sorts the visible cards by name (A–Z, Z–A) or by number
-// of credits (low → high, high → low). The original array
-// is not changed: we sort a copy made with [...list].
+// Sorting: sorts the course cards by name or by credits, in both directions
 const sortSelect = document.querySelector("#course-sort");
 
 function sortCourses(list) {
@@ -134,6 +120,4 @@ function sortCourses(list) {
 
 sortSelect.addEventListener("change", updateCatalog);
 
-// first render when the page opens
 updateCatalog();
-// END MEMBER 3: FEATURE — SORTING

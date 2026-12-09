@@ -1,12 +1,3 @@
-/* ==========================================================
-   QADAM — STUDENT PORTAL
-   One shared stylesheet for all 5 pages.
-   Every block below is owned by one team member.
-   Breakpoints: tablet = max-width 1023px, mobile = max-width 767px
-   ========================================================== */
-
-
-/* MEMBER 1: CSS SECTION — DESIGN TOKENS, BASE, HEADER, NAVIGATION, BUTTONS */
 :root {
   --color-bg: #f4f6fb;
   --color-surface: #ffffff;
@@ -137,7 +128,6 @@ a {
   white-space: nowrap;
 }
 
-/* Buttons — one style for the whole website */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -185,7 +175,6 @@ a {
   font-size: 0.85rem;
 }
 
-/* Header */
 .site-header {
   position: sticky;
   top: 0;
@@ -237,7 +226,6 @@ a {
   background-color: var(--color-surface-2);
 }
 
-/* Active page in the menu */
 .main-nav a[aria-current="page"] {
   color: var(--color-on-primary);
   background-color: var(--color-primary);
@@ -292,7 +280,6 @@ a {
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-/* Burger turns into an X when the menu is open */
 .burger.active span:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
 }
@@ -305,7 +292,6 @@ a {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Tablet: navigation becomes more compact */
 @media (max-width: 1023px) {
   :root {
     --space-xl: 3.5rem;
@@ -321,7 +307,6 @@ a {
   }
 }
 
-/* Mobile: burger menu */
 @media (max-width: 767px) {
   :root {
     --space-xl: 2.75rem;
@@ -368,11 +353,7 @@ a {
     width: 100%;
   }
 }
-/* END MEMBER 1: CSS SECTION — DESIGN TOKENS, BASE, HEADER, NAVIGATION, BUTTONS */
 
-
-/* MEMBER 1: CSS SECTION — HOME PAGE AND MODAL */
-/* Section 1: hero — text on the left, dashboard preview on the right */
 .hero {
   padding-block: var(--space-xl);
   background: linear-gradient(135deg, var(--color-surface-2) 0%, var(--color-bg) 70%);
@@ -474,7 +455,6 @@ a {
   accent-color: var(--color-accent);
 }
 
-/* Section 2: stats — 4 equal tiles in one row */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -502,7 +482,6 @@ a {
   color: var(--color-muted);
 }
 
-/* Section 3: news — one large card plus two stacked small cards */
 .news-layout {
   display: grid;
   grid-template-columns: 1.6fr 1fr;
@@ -572,7 +551,6 @@ a {
   color: var(--color-muted);
 }
 
-/* Modal window */
 .modal {
   position: fixed;
   inset: 0;
@@ -623,7 +601,6 @@ a {
   cursor: pointer;
 }
 
-/* Tablet: hero stays 2 columns, stats 2×2, news card on top */
 @media (max-width: 1023px) {
   .hero-inner {
     grid-template-columns: 1fr 1fr;
@@ -644,7 +621,6 @@ a {
   }
 }
 
-/* Mobile: one column everywhere, panel goes under the text */
 @media (max-width: 767px) {
   .hero-inner {
     grid-template-columns: 1fr;
@@ -670,11 +646,7 @@ a {
     min-height: auto;
   }
 }
-/* END MEMBER 1: CSS SECTION — HOME PAGE AND MODAL */
 
-
-/* MEMBER 2: CSS SECTION — DARK THEME, FOOTER, SCROLL-TO-TOP, SCHEDULE PAGE */
-/* Dark theme: JavaScript adds the class "dark" to <body> */
 body.dark {
   --color-bg: #0d1323;
   --color-surface: #151d33;
@@ -692,7 +664,6 @@ body.dark {
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
-/* Footer */
 .site-footer {
   padding-top: var(--space-xl);
   background-color: var(--color-footer);
@@ -754,7 +725,6 @@ body.dark {
   margin: 0;
 }
 
-/* Scroll-to-top button (created by JavaScript) */
 .scroll-top {
   position: fixed;
   right: 1.25rem;
@@ -782,7 +752,6 @@ body.dark {
   transform: translateY(0);
 }
 
-/* Schedule section: 5 day columns side by side */
 .schedule-head {
   display: flex;
   flex-wrap: wrap;
@@ -910,7 +879,6 @@ body.dark {
   color: var(--color-muted);
 }
 
-/* Deadlines section: vertical timeline, items left and right of the line */
 .deadlines {
   background-color: var(--color-surface);
 }
@@ -1003,7 +971,6 @@ body.dark {
   color: var(--color-accent);
 }
 
-/* Tablet: footer 2×2, schedule 3 columns */
 @media (max-width: 1023px) {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
@@ -1014,7 +981,6 @@ body.dark {
   }
 }
 
-/* Mobile: footer one column, schedule one column, timeline line on the left */
 @media (max-width: 767px) {
   .footer-grid {
     grid-template-columns: 1fr;
@@ -1047,11 +1013,7 @@ body.dark {
     bottom: 1rem;
   }
 }
-/* END MEMBER 2: CSS SECTION — DARK THEME, FOOTER, SCROLL-TO-TOP, SCHEDULE PAGE */
 
-
-/* MEMBER 3: CSS SECTION — COURSE CATALOG PAGE */
-/* Toolbar: search, category filter, sorting */
 .catalog-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -1119,7 +1081,6 @@ body.dark {
   color: var(--color-muted);
 }
 
-/* Cards generated from data.js */
 .course-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1213,7 +1174,6 @@ body.dark {
   color: var(--color-muted);
 }
 
-/* Credit plan: small summary box on the left, progress bars on the right */
 .credit-plan {
   background-color: var(--color-surface);
 }
@@ -1269,7 +1229,6 @@ body.dark {
   accent-color: var(--color-primary);
 }
 
-/* Tablet: 2 card columns; credit plan keeps 2 columns */
 @media (max-width: 1023px) {
   .course-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1280,7 +1239,6 @@ body.dark {
   }
 }
 
-/* Mobile: 1 card column, toolbar stacked, credit plan stacked */
 @media (max-width: 767px) {
   .catalog-toolbar {
     flex-direction: column;
@@ -1301,11 +1259,7 @@ body.dark {
     gap: var(--space-m);
   }
 }
-/* END MEMBER 3: CSS SECTION — COURSE CATALOG PAGE */
 
-
-/* MEMBER 4: CSS SECTION — REQUEST FORM PAGE */
-/* Form on the left (2 parts), info cards on the right (1 part) */
 .request-layout {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -1366,7 +1320,6 @@ body.dark {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-/* Blue: the field is focused (student is typing / choosing) */
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
@@ -1375,7 +1328,6 @@ body.dark {
   box-shadow: 0 0 0 4px rgba(47, 75, 216, 0.18);
 }
 
-/* Red: wrong value */
 .field input.invalid,
 .field select.invalid,
 .field textarea.invalid {
@@ -1384,7 +1336,6 @@ body.dark {
   box-shadow: 0 0 0 4px rgba(209, 54, 68, 0.15);
 }
 
-/* Green: correct value */
 .field input.valid,
 .field select.valid,
 .field textarea.valid {
@@ -1393,7 +1344,6 @@ body.dark {
   box-shadow: 0 0 0 4px rgba(15, 158, 126, 0.15);
 }
 
-/* Unchecked field without focus: no glow */
 .field input:not(:focus):not(.valid):not(.invalid),
 .field select:not(:focus):not(.valid):not(.invalid),
 .field textarea:not(:focus):not(.valid):not(.invalid) {
@@ -1469,7 +1419,6 @@ body.dark {
   color: var(--color-muted);
 }
 
-/* Process: numbered steps connected with a line */
 .process {
   background-color: var(--color-surface);
 }
@@ -1507,7 +1456,6 @@ body.dark {
   font-weight: 800;
 }
 
-/* connecting line between circles */
 .step:not(:last-child)::after {
   content: "";
   position: absolute;
@@ -1523,7 +1471,6 @@ body.dark {
   font-size: 0.92rem;
 }
 
-/* Tablet: form full width, info cards in a row below */
 @media (max-width: 1023px) {
   .request-layout {
     grid-template-columns: 1fr;
@@ -1538,7 +1485,6 @@ body.dark {
   }
 }
 
-/* Mobile: every field full width, steps become a vertical list */
 @media (max-width: 767px) {
   .form-grid {
     grid-template-columns: 1fr;
@@ -1576,11 +1522,11 @@ body.dark {
     height: calc(100% - 56px + var(--space-m));
   }
 }
-/* END MEMBER 4: CSS SECTION — REQUEST FORM PAGE */
+body.dark select option {
+  background-color: #ffffff;
+  color: #15213d;
+}
 
-
-/* MEMBER 5: CSS SECTION — FAVORITES BADGE, LIBRARY PAGE, FAQ */
-/* Favorites counter in the header */
 .fav-count {
   position: absolute;
   top: -6px;
@@ -1597,7 +1543,6 @@ body.dark {
   text-align: center;
 }
 
-/* Library: full-width rows, icon | text | button */
 .library-head {
   display: flex;
   flex-wrap: wrap;
@@ -1698,7 +1643,6 @@ body.dark {
   color: #ffffff;
 }
 
-/* FAQ: one narrow centered column + help strip under it */
 .faq {
   background-color: var(--color-surface);
 }
@@ -1787,14 +1731,12 @@ body.dark {
   font-weight: 600;
 }
 
-/* Tablet: rows keep the same structure with smaller gaps */
 @media (max-width: 1023px) {
   .resource-row {
     gap: var(--space-s);
   }
 }
 
-/* Mobile: button moves under the text, help strip stacks */
 @media (max-width: 767px) {
   .resource-row {
     flex-wrap: wrap;
@@ -1824,4 +1766,3 @@ body.dark {
     text-align: center;
   }
 }
-/* END MEMBER 5: CSS SECTION — FAVORITES BADGE, LIBRARY PAGE, FAQ */

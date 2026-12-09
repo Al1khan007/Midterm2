@@ -1,17 +1,4 @@
-// ==========================================================
-// page4.js — features of page4.html (Requests)
-// ==========================================================
-
-
-// MEMBER 4: FEATURE — FORM VALIDATION
-// Checks the request form. Field colours:
-//   blue  — the field is focused and has not been checked yet,
-//   red   — the value is wrong (a message appears under the field),
-//   green — the value is correct.
-// A field is checked when the student leaves it (blur) and on submit;
-// after the first check it is re-checked live while typing.
-// On submit the page does not reload (preventDefault). When everything
-// is correct, a success message is shown and the form is cleared.
+// Form validation (R4): checks the fields without reloading, shows errors next to them, then a success message
 const requestForm = document.querySelector("#request-form");
 const successMessage = document.querySelector("#form-success");
 
@@ -32,7 +19,6 @@ function isEmpty(value) {
   return value.trim() === "";
 }
 
-// today's date as "YYYY-MM-DD" in local time
 function getTodayString() {
   const today = new Date();
   const month = String(today.getMonth() + 1).padStart(2, "0");
@@ -45,7 +31,6 @@ function isWeekend(dateString) {
   return day === 0 || day === 6;
 }
 
-// returns the error text for one field, or "" when the value is correct
 function getFieldError(field) {
   const value = field.value.trim();
 
@@ -127,7 +112,6 @@ function resetFieldState(field) {
   field.removeAttribute("aria-invalid");
 }
 
-// checks one field, paints it red or green, returns true when correct
 function checkField(field) {
   const message = getFieldError(field);
   if (message === "") {
@@ -169,10 +153,8 @@ function handleFormSubmit(event) {
 requestForm.addEventListener("submit", handleFormSubmit);
 
 allFields.forEach((field) => {
-  // leaving the field: check it (red or green)
   field.addEventListener("blur", () => checkField(field));
 
-  // typing: if the field was already checked, update its colour live
   field.addEventListener("input", () => {
     const wasChecked = field.classList.contains("valid") || field.classList.contains("invalid");
     if (wasChecked) {
@@ -181,14 +163,9 @@ allFields.forEach((field) => {
   });
 });
 
-// the calendar does not offer past days
 dateInput.setAttribute("min", getTodayString());
-// END MEMBER 4: FEATURE — FORM VALIDATION
 
-
-// MEMBER 4: FEATURE — CHARACTER COUNTER
-// Shows "35 / 300" under the message field while typing.
-// Turns orange near the limit and red when the limit is reached.
+// Character counter: shows "35 / 300" while typing and warns near the limit
 const charCounter = document.querySelector("#char-counter");
 const MAX_CHARS = Number(messageInput.getAttribute("maxlength"));
 const WARNING_LEFT = 50;
@@ -211,4 +188,3 @@ function updateCharCounter() {
 
 messageInput.addEventListener("input", updateCharCounter);
 updateCharCounter();
-// END MEMBER 4: FEATURE — CHARACTER COUNTER

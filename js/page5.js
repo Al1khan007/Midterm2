@@ -1,15 +1,4 @@
-// ==========================================================
-// page5.js — features of page5.html (Library & Help)
-// Uses "resources" from data.js and getFavorites(),
-// FAVORITES_KEY, updateFavoritesBadge() from common.js
-// ==========================================================
-
-
-// MEMBER 5: FEATURE — FAVORITES WITH LOCALSTORAGE
-// Builds a row for every library resource. The "☆ Save" button
-// adds the resource id to favorites, "★ Saved" removes it.
-// The list of ids is stored in localStorage as a JSON string,
-// so favorites stay after reload. Counters update immediately.
+// Favorites: adds or removes library resources and saves them in localStorage
 const resourceList = document.querySelector("#resource-list");
 const savedCounter = document.querySelector("#saved-count");
 
@@ -82,12 +71,8 @@ function renderResources() {
 }
 
 renderResources();
-// END MEMBER 5: FEATURE — FAVORITES WITH LOCALSTORAGE
 
-
-// MEMBER 5: FEATURE — ACCORDION / FAQ
-// A click on a question opens its answer and closes the others.
-// A second click on the same question closes it.
+// Accordion (FAQ): opening one question closes the others
 const faqItems = document.querySelectorAll(".faq-item");
 
 function closeAllFaqItems() {
@@ -111,4 +96,3 @@ faqItems.forEach((item) => {
   const question = item.querySelector(".faq-question");
   question.addEventListener("click", () => toggleFaqItem(item));
 });
-// END MEMBER 5: FEATURE — ACCORDION / FAQ
